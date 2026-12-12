@@ -1,0 +1,275 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Young+Serif&display=swap');
+
+:root {
+    --pine: #0f3d2e;
+    --moss: #2f6b4f;
+    --mint: #e8f1ec;
+    --brass: #b8913a;
+    --ink: #15221c;
+    --muted: #5b6b62;
+    --paper: #fbfcfa;
+    --line: #d3dfd8;
+    --danger: #a3261f;
+    --danger-bg: #fbeceb;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.6;
+}
+
+/* ---------- Susunan dua kolom ---------- */
+.auth {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+/* ---------- Kolom kiri: foto dalam lengkung mihrab ---------- */
+.auth-aside {
+    background: var(--pine);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 36px;
+    padding: 56px 40px;
+}
+
+.arch {
+    width: min(300px, 72%);
+    aspect-ratio: 3 / 4;
+    border-radius: 999px 999px 10px 10px;
+    background-color: var(--moss);
+    background-image:
+        linear-gradient(rgba(15, 61, 46, 0.22), rgba(15, 61, 46, 0.22)),
+        url("../img/Asset%207%20(Landsccape).jpg");
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 0 0 8px var(--pine), 0 0 0 10px var(--brass);
+}
+
+.aside-text {
+    max-width: 340px;
+    text-align: center;
+}
+
+.aside-text h2 {
+    font-family: 'Young Serif', Georgia, serif;
+    font-weight: 400;
+    font-size: 2rem;
+    line-height: 1.2;
+    margin-bottom: 10px;
+}
+
+.aside-text p {
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.95rem;
+}
+
+/* ---------- Kolom kanan: formulir ---------- */
+.auth-main {
+    display: grid;
+    place-items: center;
+    padding: 40px 24px;
+}
+
+.auth-card {
+    width: min(420px, 100%);
+}
+
+.auth-card h1 {
+    font-family: 'Young Serif', Georgia, serif;
+    font-weight: 400;
+    font-size: 2.2rem;
+    line-height: 1.15;
+    color: var(--pine);
+}
+
+.lead {
+    color: var(--muted);
+    margin: 6px 0 26px;
+}
+
+.field {
+    margin-bottom: 18px;
+}
+
+.field label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.field input {
+    width: 100%;
+    height: 50px;
+    padding: 0 14px;
+    font: inherit;
+    color: var(--ink);
+    background: #fff;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.field input::placeholder {
+    color: #93a39a;
+}
+
+.field input:hover {
+    border-color: #b6c7bd;
+}
+
+.field input:focus {
+    outline: none;
+    border-color: var(--moss);
+    box-shadow: 0 0 0 4px rgba(47, 107, 79, 0.18);
+}
+
+.pass-wrap {
+    position: relative;
+}
+
+.pass-wrap input {
+    padding-right: 104px;
+}
+
+.toggle-pass {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    transform: translateY(-50%);
+    height: 36px;
+    padding: 0 12px;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--moss);
+    background: transparent;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.toggle-pass:hover {
+    background: var(--mint);
+}
+
+.toggle-pass:focus-visible,
+.btn:focus-visible,
+.switch a:focus-visible {
+    outline: 3px solid var(--brass);
+    outline-offset: 2px;
+}
+
+.btn {
+    width: 100%;
+    height: 52px;
+    margin-top: 6px;
+    font: inherit;
+    font-weight: 700;
+    font-size: 1rem;
+    color: #fff;
+    background: var(--pine);
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.btn:hover {
+    background: var(--moss);
+}
+
+.switch {
+    margin-top: 22px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.switch a {
+    color: var(--moss);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.switch a:hover {
+    color: var(--pine);
+}
+
+/* ---------- Pesan ---------- */
+.alert {
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    border-radius: 10px;
+    border: 1px solid;
+    font-size: 0.92rem;
+}
+
+.alert.error {
+    color: var(--danger);
+    background: var(--danger-bg);
+    border-color: #efc3c0;
+}
+
+.alert.info {
+    color: var(--pine);
+    background: var(--mint);
+    border-color: #bcd5c7;
+}
+
+/* ---------- HP dan layar kecil ---------- */
+@media (max-width: 860px) {
+    .auth {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-aside {
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 18px;
+        padding: 22px 24px;
+    }
+
+    .arch {
+        width: 64px;
+        flex: none;
+        box-shadow: 0 0 0 4px var(--pine), 0 0 0 5px var(--brass);
+    }
+
+    .aside-text {
+        text-align: left;
+    }
+
+    .aside-text h2 {
+        font-size: 1.3rem;
+        margin-bottom: 0;
+    }
+
+    .aside-text p {
+        display: none;
+    }
+
+    .auth-main {
+        align-items: start;
+        padding-top: 32px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}

@@ -1,0 +1,455 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Young+Serif&display=swap');
+
+:root {
+    --pine: #0f3d2e;
+    --moss: #2f6b4f;
+    --mint: #e8f1ec;
+    --ink: #15221c;
+    --muted: #55655c;
+    --paper: #fbfcfa;
+    --line: #d3dfd8;
+    --danger: #a3261f;
+    --danger-dark: #86201a;
+    --danger-bg: #fbeceb;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.6;
+}
+
+h1 {
+    font-family: 'Young Serif', Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+    line-height: 1.2;
+    color: var(--pine);
+}
+
+.wrap {
+    width: min(1100px, 100% - 48px);
+    margin-inline: auto;
+}
+
+:focus-visible {
+    outline: 3px solid var(--moss);
+    outline-offset: 2px;
+}
+
+/* ---------- Menu atas ---------- */
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--pine);
+    color: #fff;
+}
+
+.bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 64px;
+    gap: 16px;
+}
+
+.brand {
+    font-family: 'Young Serif', Georgia, serif;
+    font-size: 1.15rem;
+    color: #fff;
+    text-decoration: none;
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.menu a {
+    padding: 8px 12px;
+    color: rgba(255, 255, 255, 0.82);
+    font-weight: 500;
+    font-size: 0.95rem;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+}
+
+.menu a:hover {
+    color: #fff;
+}
+
+.menu a[aria-current="page"] {
+    color: #fff;
+    font-weight: 700;
+    border-bottom-color: #fff;
+}
+
+.menu a.lihat {
+    margin-left: 10px;
+}
+
+.menu a.keluar {
+    margin-left: 6px;
+    border: 1.5px solid rgba(255, 255, 255, 0.6);
+    border-radius: 999px;
+    color: #fff;
+    font-weight: 600;
+}
+
+.menu a.keluar:hover {
+    background: #fff;
+    color: var(--pine);
+}
+
+.menu-btn {
+    display: none;
+    font: inherit;
+    font-weight: 600;
+    color: #fff;
+    background: transparent;
+    border: 1.5px solid rgba(255, 255, 255, 0.6);
+    border-radius: 999px;
+    padding: 6px 16px;
+    cursor: pointer;
+}
+
+.topbar :focus-visible {
+    outline-color: #fff;
+}
+
+/* ---------- Isi halaman ---------- */
+.isi-admin {
+    padding: 40px 0 64px;
+}
+
+.judul-halaman {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.judul-halaman p {
+    margin-top: 4px;
+    color: var(--muted);
+}
+
+.kembali {
+    margin-top: 28px;
+}
+
+.kosong {
+    padding: 32px;
+    text-align: center;
+    color: var(--muted);
+    background: var(--mint);
+    border-radius: 12px;
+}
+
+/* ---------- Kartu dashboard ---------- */
+.kartu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.kartu {
+    display: block;
+    padding: 24px 20px 22px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--pine);
+    border-radius: 12px;
+    color: var(--muted);
+    text-decoration: none;
+    transition: background 0.15s;
+}
+
+.kartu:hover {
+    background: var(--mint);
+}
+
+.kartu .angka {
+    display: block;
+    font-family: 'Young Serif', Georgia, serif;
+    font-size: 2.8rem;
+    line-height: 1.1;
+    color: var(--pine);
+}
+
+.kartu strong {
+    display: block;
+    margin: 8px 0 2px;
+    font-size: 1.1rem;
+    color: var(--ink);
+}
+
+/* ---------- Tombol ---------- */
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    font: inherit;
+    font-weight: 700;
+    color: #fff;
+    background: var(--pine);
+    border: 1.5px solid var(--pine);
+    border-radius: 10px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.btn:hover {
+    background: var(--moss);
+    border-color: var(--moss);
+}
+
+.btn-garis {
+    color: var(--pine);
+    background: transparent;
+}
+
+.btn-garis:hover {
+    color: #fff;
+}
+
+.btn-bahaya {
+    background: var(--danger);
+    border-color: var(--danger);
+}
+
+.btn-bahaya:hover {
+    background: var(--danger-dark);
+    border-color: var(--danger-dark);
+}
+
+.btn-kecil {
+    padding: 7px 14px;
+    font-size: 0.88rem;
+    border-radius: 8px;
+}
+
+/* ---------- Tabel ---------- */
+.tabel-wrap {
+    overflow-x: auto;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+
+.tabel {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 560px;
+}
+
+.tabel th,
+.tabel td {
+    padding: 14px 16px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--line);
+}
+
+.tabel th {
+    font-size: 0.85rem;
+    color: var(--muted);
+    background: var(--mint);
+    white-space: nowrap;
+}
+
+.tabel tr:last-child td {
+    border-bottom: 0;
+}
+
+.pesan-sel {
+    max-width: 520px;
+    overflow-wrap: anywhere;
+}
+
+.aksi-sel {
+    white-space: nowrap;
+}
+
+.aksi-sel form {
+    display: inline-block;
+    margin-left: 6px;
+}
+
+.mini {
+    width: 72px;
+    height: 54px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.catatan {
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.lencana {
+    display: inline-block;
+    padding: 2px 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--muted);
+    background: #eef2ef;
+    border-radius: 999px;
+}
+
+.lencana.admin {
+    color: var(--pine);
+    background: var(--mint);
+    border: 1px solid #bcd5c7;
+}
+
+/* ---------- Formulir ---------- */
+.form-admin {
+    max-width: 620px;
+}
+
+.field {
+    margin-bottom: 18px;
+}
+
+.field label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.field input,
+.field textarea,
+.field select {
+    width: 100%;
+    padding: 12px 14px;
+    font: inherit;
+    color: var(--ink);
+    background: #fff;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.field input,
+.field select {
+    height: 50px;
+    padding-block: 0;
+}
+
+.field textarea {
+    resize: vertical;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+    outline: none;
+    border-color: var(--moss);
+    box-shadow: 0 0 0 4px rgba(47, 107, 79, 0.18);
+}
+
+.field select:disabled {
+    background: #f1f4f2;
+    color: var(--muted);
+}
+
+.bantuan {
+    margin-top: 6px;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.aksi-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.alert {
+    padding: 12px 14px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    border: 1px solid;
+    font-size: 0.95rem;
+}
+
+.alert.error {
+    color: var(--danger);
+    background: var(--danger-bg);
+    border-color: #efc3c0;
+}
+
+.alert.info {
+    color: var(--pine);
+    background: var(--mint);
+    border-color: #bcd5c7;
+}
+
+/* ---------- HP dan layar kecil ---------- */
+@media (max-width: 860px) {
+    .menu-btn {
+        display: inline-block;
+    }
+
+    .menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 24px 16px;
+        background: var(--pine);
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .menu.open {
+        display: flex;
+    }
+
+    .menu a {
+        padding: 12px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .menu a.lihat,
+    .menu a.keluar {
+        margin-left: 0;
+    }
+
+    .menu a.keluar {
+        margin-top: 12px;
+        text-align: center;
+    }
+
+    .kartu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .isi-admin {
+        padding: 28px 0 48px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
